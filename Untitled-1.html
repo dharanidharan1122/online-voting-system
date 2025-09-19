@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Voting System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .options {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+        .message {
+            text-align: center;
+            font-size: 1.2em;
+            margin-top: 20px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Online Voting System</h1>
+
+        <form id="votingForm">
+            <div class="options">
+                <label>
+                    <input type="radio" name="vote" value="Candidate 1" required> Candidate 1
+                </label>
+                <label>
+                    <input type="radio" name="vote" value="Candidate 2"> Candidate 2
+                </label>
+                <label>
+                    <input type="radio" name="vote" value="Candidate 3"> Candidate 3
+                </label>
+                <label>
+                    <input type="radio" name="vote" value="Candidate 4"> Candidate 4
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn">Vote</button>
+        </form>
+
+        <div id="confirmationMessage" class="message" style="display: none;">
+            Thank you for voting!
+        </div>
+    </div>
+
+    <script>
+        const votingForm = document.getElementById("votingForm");
+        const confirmationMessage = document.getElementById("confirmationMessage");
+
+        votingForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const formData = new FormData(votingForm);
+            const selectedVote = formData.get("vote");
+
+            if (selectedVote) {
+                confirmationMessage.style.display = "block";
+                votingForm.reset();
+            }
+        });
+    </script>
+
+</body>
+</html>
